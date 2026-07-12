@@ -1,3 +1,7 @@
+// AssetFlow — Main App Shell
+// Routing, auth guard, role-based layout
+// Author: Krushna Dodke
+
 import { useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
