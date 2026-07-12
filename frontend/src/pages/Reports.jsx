@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+import { Download } from 'lucide-react';
 import api, { errMsg } from '../utils/axiosInstance';
 import PageWrapper from '../components/layout/PageWrapper';
 import StatusBadge from '../components/ui/StatusBadge';
@@ -59,9 +60,9 @@ export default function Reports() {
       subtitle="Utilization, maintenance trends and booking patterns"
       actions={
         <div className="flex gap-2">
-          <button className="btn-secondary" onClick={() => download('assets')}>⬇ Assets CSV</button>
-          <button className="btn-secondary" onClick={() => download('allocations')}>⬇ Allocations CSV</button>
-          <button className="btn-secondary" onClick={() => download('department-summary')}>⬇ Dept CSV</button>
+          <button className="btn-secondary flex items-center gap-1.5" onClick={() => download('assets')}><Download size={14} /> Assets</button>
+          <button className="btn-secondary flex items-center gap-1.5" onClick={() => download('allocations')}><Download size={14} /> Allocations</button>
+          <button className="btn-secondary flex items-center gap-1.5" onClick={() => download('department-summary')}><Download size={14} /> Dept Summary</button>
         </div>
       }
     >
@@ -97,7 +98,7 @@ export default function Reports() {
 
       <div className="grid lg:grid-cols-2 gap-4 mb-4">
         <div className="card">
-          <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">🏆 Most Used Assets</h2></div>
+          <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">Most Used Assets</h2></div>
           <div className="divide-y divide-gray-100">
             {(utilization?.mostUsed || []).slice(0, 6).map((a) => (
               <div key={a.id} className="px-5 py-2.5 flex items-center justify-between text-sm">
@@ -108,7 +109,7 @@ export default function Reports() {
           </div>
         </div>
         <div className="card">
-          <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">💤 Idle Assets (never used, available)</h2></div>
+          <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">Idle Assets (never used, available)</h2></div>
           <div className="divide-y divide-gray-100">
             {(utilization?.idle || []).slice(0, 6).map((a) => (
               <div key={a.id} className="px-5 py-2.5 flex items-center justify-between text-sm">
@@ -122,7 +123,7 @@ export default function Reports() {
       </div>
 
       <div className="card mb-4">
-        <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">⚠️ Nearing Retirement (poor condition or 4+ years old)</h2></div>
+        <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">Nearing Retirement (poor condition or 4+ years old)</h2></div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px]">
             <thead className="bg-gray-50 border-b border-gray-200">
@@ -144,7 +145,7 @@ export default function Reports() {
       </div>
 
       <div className="card mb-4">
-        <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">🏢 Department-wise Allocation Summary</h2></div>
+        <div className="px-5 py-4 border-b border-gray-200"><h2 className="text-sm font-semibold">Department-wise Allocation Summary</h2></div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px]">
             <thead className="bg-gray-50 border-b border-gray-200">
@@ -168,7 +169,7 @@ export default function Reports() {
       </div>
 
       <div className="card p-5">
-        <h2 className="text-sm font-semibold text-gray-900 mb-4">🔥 Booking Heatmap (peak usage windows, 8:00–19:00)</h2>
+        <h2 className="text-sm font-semibold text-gray-900 mb-4">Booking Heatmap (peak usage windows, 8:00–19:00)</h2>
         <div className="overflow-x-auto">
           <table className="border-separate border-spacing-1">
             <thead>

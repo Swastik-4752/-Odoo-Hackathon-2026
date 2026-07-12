@@ -68,7 +68,7 @@ export default function AuditDetail() {
 
       {report && (
         <div className="card p-5 mb-4">
-          <h2 className="text-sm font-semibold text-gray-900 mb-3">📋 Discrepancy Report</h2>
+          <h2 className="text-sm font-semibold text-gray-900 mb-3">Discrepancy Report</h2>
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
             <div>
               <div className="font-medium text-danger mb-1.5">Missing → marked LOST ({report.missing.length})</div>

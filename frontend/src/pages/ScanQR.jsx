@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Camera, CameraOff, Search, Loader2 } from 'lucide-react';
 import jsQR from 'jsqr';
 import api, { errMsg } from '../utils/axiosInstance';
 import PageWrapper from '../components/layout/PageWrapper';
@@ -99,16 +100,22 @@ export default function ScanQR() {
         </div>
 
         {!scanning ? (
-          <button className="btn-primary w-full" onClick={start}>📷 Start Camera</button>
+          <button className="btn-primary w-full flex items-center justify-center gap-2" onClick={start}>
+            <Camera size={16} /> Start Camera
+          </button>
         ) : (
-          <button className="btn-secondary w-full" onClick={stop}>Stop Camera</button>
+          <button className="btn-secondary w-full flex items-center justify-center gap-2" onClick={stop}>
+            <CameraOff size={16} /> Stop Camera
+          </button>
         )}
 
         <div className="mt-6 pt-5 border-t border-gray-200">
           <p className="text-xs text-gray-400 mb-2">No camera? Enter the code printed under the QR (e.g. QR-AF-0001) manually:</p>
           <form onSubmit={submitManual} className="flex gap-2">
             <input className="input" value={manualCode} onChange={(e) => setManualCode(e.target.value)} placeholder="QR-AF-0001" />
-            <button className="btn-secondary" disabled={!manualCode.trim() || looking}>Find</button>
+            <button className="btn-secondary flex items-center gap-1.5" disabled={!manualCode.trim() || looking}>
+              {looking ? <Loader2 size={14} className="animate-spin" /> : <Search size={14} />} Find
+            </button>
           </form>
         </div>
       </div>

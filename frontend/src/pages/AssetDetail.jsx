@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Download } from 'lucide-react';
 import api, { errMsg } from '../utils/axiosInstance';
 import { useAuth } from '../context/AuthContext';
 import PageWrapper from '../components/layout/PageWrapper';
@@ -111,7 +112,7 @@ export default function AssetDetail() {
               <div className="w-36 h-36 bg-gray-100 rounded-lg animate-pulse" />
             )}
             <span className="text-xs text-gray-400 font-mono mt-2">{asset.qrCode}</span>
-            <button className="btn-secondary !py-1 !px-3 text-xs mt-3" disabled={!qrUrl} onClick={downloadQr}>⬇ Download PNG</button>
+            <button className="btn-secondary !py-1 !px-3 text-xs mt-3 flex items-center gap-1.5" disabled={!qrUrl} onClick={downloadQr}><Download size={13} /> Download PNG</button>
           </div>
         </div>
 
