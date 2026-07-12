@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "node --watch src/index.js",
     "build": "prisma generate",
-    "start": "prisma migrate deploy && node src/index.js",
+    "start": "prisma migrate deploy && node src/index.js || (echo 'STARTUP FAILED — check DATABASE_URL and migrations' && exit 1)",
     "seed": "node prisma/seed.js"
   },
   "prisma": {
