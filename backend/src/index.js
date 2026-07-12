@@ -1,3 +1,6 @@
+// AssetFlow API Server — Express + Prisma
+// Author: Swastik Bankar | Team Lead & Backend Developer
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
