@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "description": "AssetFlow - Enterprise Asset & Resource Management System (backend API)",
   "main": "src/index.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
+    "build": "prisma generate",
+    "start": "prisma migrate deploy && node src/index.js",
     "seed": "node prisma/seed.js"
   },
   "prisma": {
@@ -18,9 +22,7 @@
     "dotenv": "^16.4.5",
     "express": "^4.21.0",
     "jsonwebtoken": "^9.0.2",
+    "prisma": "^5.22.0",
     "qrcode": "^1.5.4"
-  },
-  "devDependencies": {
-    "prisma": "^5.22.0"
   }
 }

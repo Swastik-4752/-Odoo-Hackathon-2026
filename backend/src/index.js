@@ -20,7 +20,10 @@ const startBookingReminderJob = require('./jobs/bookingReminders');
 
 const app = express();
 
-app.use(cors());
+// FRONTEND_URL restricts CORS to the deployed frontend in production;
+// left unset, it stays wide open (fine for local dev / hackathon demo).
+const allowedOrigins = process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : true;
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ success: true, message: 'AssetFlow API is running' }));
