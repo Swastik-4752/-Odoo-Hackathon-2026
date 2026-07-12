@@ -1,3 +1,5 @@
+// Seed author: Anjali Maske
+// Demo org: 5 depts, 10 employees, 28 assets, 7 bookings, audit cycle
 /* eslint-disable no-console */
 // AssetFlow demo seed — realistic org with data in every module.
 const { PrismaClient } = require('@prisma/client');

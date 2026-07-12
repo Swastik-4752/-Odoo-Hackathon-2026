@@ -1,4 +1,11 @@
-// AssetFlow — Prisma schema
+// AssetFlow — Database Schema
+// Designed by: Anjali Maske
+// 12 tables | 11 enums | Full FK integrity + composite indexes
+// Tables: Employee, Department, Asset, AssetCategory,
+//         Allocation, Transfer, Booking, MaintenanceRequest,
+//         AuditCycle, AuditAssignment, AuditItem,
+//         Notification, ActivityLog
+
 // Enterprise Asset & Resource Management System
 
 generator client {
